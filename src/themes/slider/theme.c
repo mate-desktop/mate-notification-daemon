@@ -778,7 +778,7 @@ static void create_pie_countdown(WindowData* windata)
 	g_signal_connect(G_OBJECT(windata->pie_countdown), "draw", G_CALLBACK(on_countdown_draw), windata);
 }
 
-static void on_action_clicked(GtkWidget* w, GdkEventButton *event, ActionInvokedCb action_cb)
+static void on_action_clicked(GtkWidget* w, ActionInvokedCb action_cb)
 {
 	GtkWindow* nw = g_object_get_data(G_OBJECT(w), "_nw");
 	const char* key = g_object_get_data(G_OBJECT(w), "_action_key");
@@ -849,7 +849,7 @@ add_button:
 
 	g_object_set_data(G_OBJECT(button), "_nw", nw);
 	g_object_set_data_full(G_OBJECT(button), "_action_key", g_strdup(key), g_free);
-	g_signal_connect(G_OBJECT(button), "button-release-event", G_CALLBACK(on_action_clicked), cb);
+	g_signal_connect(G_OBJECT(button), "clicked", G_CALLBACK(on_action_clicked), cb);
 
 	gtk_widget_show_all(windata->actions_box);
 }

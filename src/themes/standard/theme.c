@@ -1086,7 +1086,7 @@ on_countdown_draw (GtkWidget *widget, cairo_t *cr, WindowData *windata)
 	return FALSE;
 }
 
-static void action_clicked_cb(GtkWidget* w, GdkEventButton* event, ActionInvokedCb action_cb)
+static void action_clicked_cb(GtkWidget* w, ActionInvokedCb action_cb)
 {
 	GtkWindow* nw;
 	const char* key;
@@ -1155,7 +1155,7 @@ add_button:
 
 	g_object_set_data(G_OBJECT(button), "_nw", nw);
 	g_object_set_data_full(G_OBJECT(button), "_action_key", g_strdup(key), g_free);
-	g_signal_connect(G_OBJECT(button), "button-release-event", G_CALLBACK(action_clicked_cb), cb);
+	g_signal_connect(G_OBJECT(button), "clicked", G_CALLBACK(action_clicked_cb), cb);
 
 	gtk_widget_show_all(windata->actions_box);
 }
